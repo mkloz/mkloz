@@ -171,3 +171,12 @@ def test_response_helpers_reject_unexpected_shapes(
 
     with pytest.raises(GitHubError, match=message):
         read(data, *keys)
+
+
+def test_closes_the_error_responses() -> None:
+    errors = [http_error(502), http_error(401, b"Bad credentials")]
+
+    with pytest.raises(GitHubError):
+        client(FakeTransport(*errors), []).query("query { viewer { login } }")
+
+    assert all(error.fp.closed for error in errors)
