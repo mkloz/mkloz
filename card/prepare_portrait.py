@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Turn an ASCII-art picture (light characters on a dark, grainy background) into the
-two images the card uses:
+"""Turn an ASCII-art picture (light characters on a dark background) into
+card/portrait.png: the characters only, cropped, white on black, with any
+background grain removed.
 
-  card/portrait.png   the characters only, cropped, white on black
-  card/grain.png      a strip of the picture's background grain, tiled across the dark card
-
-Run it on your own computer when you change the picture, then commit both files:
+Run it on your own computer when you change the picture, then commit the file:
 
   pip install pillow numpy
   python card/prepare_portrait.py path/to/picture.png
@@ -38,16 +36,7 @@ def main(path: str) -> None:
     glyphs = np.clip((lum - floor) / (255 - floor), 0, 1)[y0:y1, x0:x1]
     Image.fromarray((glyphs * 255).round().astype(np.uint8), "L").save(
         CARD / "portrait.png", optimize=True)
-
-    # Grain: a 480 x 120 patch from the background above the head (or the top band).
-    height = int(min(120, max(y0 - 4, band)))
-    width = int(min(480, lum.shape[1]))
-    left = (lum.shape[1] - width) // 2
-    tile = lum[:height, left:left + width].astype(np.uint8)
-    Image.fromarray(tile, "L").save(CARD / "grain.png", optimize=True)
-
-    print(f"portrait.png: {x1 - x0} x {y1 - y0} px, grain.png: {width} x {height} px "
-          f"(grain ceiling {floor - 3:.0f})")
+    print(f"portrait.png: {x1 - x0} x {y1 - y0} px (background grain below {floor - 3:.0f} removed)")
 
 
 if __name__ == "__main__":
