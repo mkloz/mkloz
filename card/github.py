@@ -127,13 +127,16 @@ class GitHubClient:
         try:
             return self._transport(request, timeout=TIMEOUT)
         except urllib.error.HTTPError as error:
-            retry_after = _retry_after(error.headers)
-            reason = f"HTTP {error.code} {error.reason}"
-            if error.code in _RETRY_STATUSES or (
-                error.code == _FORBIDDEN and retry_after is not None
-            ):
-                raise _TemporaryError(reason, retry_after) from error
-            raise GitHubError(f"GitHub API refused the request: {reason}{_body(error)}") from error
+            with error:  # an HTTP error holds the response open until it is closed
+                retry_after = _retry_after(error.headers)
+                reason = f"HTTP {error.code} {error.reason}"
+                if error.code in _RETRY_STATUSES or (
+                    error.code == _FORBIDDEN and retry_after is not None
+                ):
+                    raise _TemporaryError(reason, retry_after) from error
+                raise GitHubError(
+                    f"GitHub API refused the request: {reason}{_body(error)}"
+                ) from error
         except (OSError, http.client.HTTPException) as error:
             # URLError (no connection), TimeoutError and dropped connections.
             raise _TemporaryError(f"no response ({error})") from error

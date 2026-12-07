@@ -7,7 +7,7 @@
 [dependency-groups]
 portrait = ["numpy>=1.26", "pillow>=10.4"]
 test = ["pytest>=9.0", { include-group = "portrait" }]
-lint = ["mypy==2.3.1", "ruff==0.16.9", { include-group = "portrait" }]
+lint = ["mypy==2.3.1", "ruff==0.16.9", { include-group = "test" }]  # mypy checks the tests too
 dev = [{ include-group = "lint" }, { include-group = "test" }]
 
 [tool.ruff]
