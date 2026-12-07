@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build profile-card.svg for the GitHub profile README, and refresh the
-"Last update" time in README.md (between the last-updated markers).
+"""Build profile-card.svg for the GitHub profile README, plus the small
+"Last update" images (light and dark) shown on the right of the README footer.
 
 One black card is shown in both GitHub themes. Reads card/profile.toml (the words),
 card/portrait.png (the portrait, white on black) and card/cache/stats.json
@@ -14,7 +14,6 @@ import base64
 import calendar
 import datetime as dt
 import json
-import re
 import struct
 import sys
 import tomllib
@@ -209,21 +208,24 @@ def render(theme: dict, lines: list[list[Span]], width_chars: int, font_b64: str
     return "\n".join(out) + "\n"
 
 
-LAST_UPDATED = re.compile(r"(<!-- last-updated:start -->).*?(<!-- last-updated:end -->)", re.S)
+# GitHub can't put text at both ends of one line, so the README footer keeps its text
+# on the left and floats this little image on the right. It uses GitHub's own font
+# stack and text colour, in one version per GitHub theme.
+STAMP_COLOURS = {"light": "#1f2328", "dark": "#f0f6fc"}
+STAMP_FONT = '-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif'
 
 
-def stamp_readme(now: dt.datetime) -> None:
-    """Rewrite the footer between the last-updated markers in README.md, if present."""
-    readme = ROOT / "README.md"
-    if not readme.exists():
-        return
-    text = readme.read_text(encoding="utf-8")
-    line = ('<p align="right"><sub>Updated daily by GitHub Actions · '
-            f'Last update: {now.day} {now:%b %Y, %H:%M} UTC</sub></p>')
-    new = LAST_UPDATED.sub(lambda m: f"{m.group(1)}\n{line}\n{m.group(2)}", text)
-    if new != text:
-        readme.write_text(new, encoding="utf-8")
-        print("updated the README's last-update time")
+def write_last_update(now: dt.datetime) -> None:
+    text = f"Last update: {now.day} {now:%b %Y, %H:%M} UTC"
+    for theme, colour in STAMP_COLOURS.items():
+        # 24px tall with the baseline at 21px: the same line box and baseline as the
+        # <sub> text on the left of the footer, so the two line up.
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="260" height="24" viewBox="0 0 260 24" '
+               f'role="img" aria-label="{text}"><title>{text}</title>'
+               f'<text x="260" y="21" text-anchor="end" fill="{colour}" '
+               f"font-family='{STAMP_FONT}' font-size=\"12\">{text}</text></svg>\n")
+        (CARD / f"last-update-{theme}.svg").write_text(svg, encoding="utf-8")
+    print(f"wrote {text}")
 
 
 def main() -> None:
@@ -240,7 +242,7 @@ def main() -> None:
     svg = render(THEME, lines, profile["width"], font_b64, portrait, title)
     (ROOT / OUTPUT).write_text(svg, encoding="utf-8")
     print(f"wrote {OUTPUT}")
-    stamp_readme(dt.datetime.now(dt.timezone.utc))
+    write_last_update(dt.datetime.now(dt.timezone.utc))
 
 
 if __name__ == "__main__":
