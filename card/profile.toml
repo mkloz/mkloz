@@ -1,0 +1,36 @@
+# Everything written on the profile card.
+# Edit this file and push: the workflow rebuilds profile-card.svg.
+#
+# Rows are ["Key", "Value"]. An empty [] row prints a "." spacer line.
+# "{uptime}" is replaced with your age, worked out fresh every day.
+
+user = "mykhailo@kloz"
+github_login = "mkloz"
+birthday = 2004-11-21        # Uptime counts from this date
+timezone = "Europe/London"   # which day it is, for Uptime
+include_private = false      # true = count private repos too (needs an ACCESS_TOKEN secret that can read them)
+width = 64                   # characters per line on the right-hand side
+
+info = [
+  ["OS", "Windows 11, Ubuntu 26, Android 17"],
+  ["Uptime", "{uptime}"],
+  ["Host", "Manchester, UK"],
+  ["Kernel", "Software Engineer, TypeScript"],
+  ["BIOS", "KhPI, Software Engineering"],
+  [],
+  ["Equipment.Interface", "React, Next.js, TanStack, Tailwind"],
+  ["Equipment.Server", "Node.js, NestJS, Socket.IO, Stripe"],
+  ["Equipment.Data", "PostgreSQL, Prisma, Redis, S3"],
+  ["Equipment.Delivery", "Docker, GitHub Actions, Cloudflare"],
+  ["Equipment.Testing", "Vitest, Playwright, Testcontainers"],
+  [],
+  ["Languages.Spoken", "English, Ukrainian, Russian"],
+  ["Off.Screen", "Calisthenics, Running, Reading, Traveling"],
+]
+
+contact = [
+  ["Email.Personal", "mykhailo.kloz@gmail.com"],
+  ["Website", "www.mkloz.com"],
+  ["LinkedIn", "mkloz"],
+  ["Telegram", "mkl0z"],
+]

@@ -1,0 +1,44 @@
+name: Update profile card
+
+on:
+  schedule:
+    - cron: "23 0 * * *"      # every day at 00:23 UTC, just after the date changes in the UK
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: ["card/**", ".github/workflows/update-card.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-card
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Fetch GitHub stats
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}   # optional; leave unset to count public repos only
+          GITHUB_TOKEN: ${{ github.token }}
+          USER_NAME: ${{ github.repository_owner }}
+        run: python3 card/stats.py
+
+      - name: Build the card
+        run: python3 card/generate.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-card.svg card/cache
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Update profile card"
+            git push
+          fi
