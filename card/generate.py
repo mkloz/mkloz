@@ -23,11 +23,12 @@ from zoneinfo import ZoneInfo
 CARD = Path(__file__).resolve().parent
 ROOT = CARD.parent
 
-# Text colours are GitHub's own syntax-highlighting palette, as on the card this is
-# modelled on. The card is black, like the background of the portrait picture.
-THEME = {"bg": "#000000", "portrait": "#ffffff",
-         "text": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff",
-         "cc": "#616e7f", "add": "#3fb950", "del": "#f85149"}
+# Layout follows the card this is modelled on; colours match the contact buttons under
+# it: cream text, mustard keys, teal and plum for lines added and removed, square
+# corners and a cream border. The card is black, like the portrait picture's background.
+THEME = {"bg": "#000000", "portrait": "#f2ede4", "radius": 0, "border": "#f2ede4",
+         "text": "#f2ede4", "key": "#c9a043", "value": "#f2ede4",
+         "cc": "#5f5b54", "add": "#40a8c9", "del": "#c27091"}
 OUTPUT = "profile-card.svg"
 
 FONT_SIZE = 16          # px, right-hand text
@@ -170,7 +171,10 @@ def render(theme: dict, lines: list[list[Span]], width_chars: int, font_b64: str
         f'<mask id="portrait" maskUnits="userSpaceOnUse" {art}>'
         f'<image href="{data_uri(portrait)}" {art} preserveAspectRatio="none"/></mask>',
     ]
-    layers = [f'<rect width="{width}" height="{height}" rx="15" fill="{theme["bg"]}"/>',
+    r, edge = theme.get("radius", 15), theme.get("border")
+    stroke = f' stroke="{edge}" stroke-width="2"' if edge else ""
+    layers = [f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="{r}" '
+              f'fill="{theme["bg"]}"{stroke}/>',
               f'<rect {art} fill="{theme["portrait"]}" mask="url(#portrait)"/>']
 
     out = [
