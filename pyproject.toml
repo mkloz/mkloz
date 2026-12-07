@@ -1,0 +1,65 @@
+# Development settings for the profile card's scripts in card/.
+# The daily workflow needs none of this: the scripts use only the standard library.
+#
+#   python -m pip install --group dev   # pip 25.1 or later
+#   ruff check && ruff format --check && mypy && pytest
+
+[dependency-groups]
+portrait = ["numpy>=1.26", "pillow>=10.4"]
+test = ["pytest>=9.0", { include-group = "portrait" }]
+lint = ["mypy==2.3.1", "ruff==0.16.9", { include-group = "portrait" }]
+dev = [{ include-group = "lint" }, { include-group = "test" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "COM812",  # trailing commas are left to the formatter
+  "CPY001",  # a personal repository: no copyright notice in every file
+  "D105",    # magic methods are documented by Python
+  "D107",    # __init__ arguments are documented on the class
+  "EM101",   # short exception messages read better inline
+  "EM102",
+  "TRY003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"card/tests/**" = [
+  "D",        # test names say what they check
+  "FBT001",   # pytest passes parameters positionally
+  "PLR0913",  # fixtures arrive as arguments
+  "PLR0917",
+  "PLR2004",  # expected values are written out in full
+  "S101",     # pytest uses assert
+  "SLF001",   # tests may look at private helpers
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.12"
+files = ["card"]
+strict = true
+warn_unreachable = true
+enable_error_code = [
+  "deprecated",
+  "exhaustive-match",
+  "ignore-without-code",
+  "possibly-undefined",
+  "redundant-expr",
+  "redundant-self",
+  "truthy-bool",
+  "truthy-iterable",
+  "unused-awaitable",
+]
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["card/tests"]
+addopts = ["-ra"]
+strict = true
+filterwarnings = ["error"]
