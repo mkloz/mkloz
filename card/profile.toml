@@ -12,11 +12,11 @@ include_private = false      # true = count private repos too (needs an ACCESS_T
 width = 64                   # characters per line on the right-hand side
 
 info = [
-  ["OS", "Windows 11, Ubuntu 26, Android 17"],
-  ["Uptime", "{uptime}"],
-  ["Host", "Manchester, UK"],
   ["Kernel", "Software Engineer, TypeScript"],
+  ["Host", "Manchester, UK"],
   ["BIOS", "KhPI, Software Engineering"],
+  ["Uptime", "{uptime}"],
+  ["OS", "Windows 11, Ubuntu 26, Android 17"],
   [],
   ["Equipment.Interface", "React, Next.js, TanStack, Tailwind"],
   ["Equipment.Server", "Node.js, NestJS, Socket.IO, Stripe"],
