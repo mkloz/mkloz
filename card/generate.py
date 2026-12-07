@@ -2,8 +2,8 @@
 """Build profile-card.svg for the GitHub profile README.
 
 One black card is shown in both GitHub themes. Reads card/profile.toml (the words),
-card/portrait.png (the portrait, white on black), card/grain.png (film grain from
-the same picture) and card/cache/stats.json (numbers from card/stats.py; optional).
+card/portrait.png (the portrait, white on black) and card/cache/stats.json
+(numbers from card/stats.py; optional).
 Standard library only. Needs Python 3.11+ (tomllib).
 """
 
@@ -24,9 +24,8 @@ CARD = Path(__file__).resolve().parent
 ROOT = CARD.parent
 
 # Text colours are GitHub's own syntax-highlighting palette, as on the card this is
-# modelled on. The card is black with the grain from the portrait picture, so the
-# portrait looks exactly like the original.
-THEME = {"bg": "#000000", "portrait": "#ffffff", "grain": "#ffffff",
+# modelled on. The card is black, like the background of the portrait picture.
+THEME = {"bg": "#000000", "portrait": "#ffffff",
          "text": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff",
          "cc": "#616e7f", "add": "#3fb950", "del": "#f85149"}
 OUTPUT = "profile-card.svg"
@@ -37,7 +36,6 @@ ADVANCE = 1233 / 2048   # width of one character of the embedded font, in em
 PAD = 16                # outer padding, left and right
 GAP = 26                # space between the portrait and the text
 TOP = 30                # baseline of the first line
-GRAIN_SCALE = 1.0       # size of one grain pixel, in card pixels
 
 Span = tuple[str, "str | None"]
 
@@ -151,7 +149,7 @@ def data_uri(data: bytes) -> str:
 
 
 def render(theme: dict, lines: list[list[Span]], width_chars: int, font_b64: str,
-           portrait: bytes, grain: bytes, title: str) -> str:
+           portrait: bytes, title: str) -> str:
     n = len(lines)
     block_top = TOP - FONT_SIZE * 0.75
     block_bottom = TOP + (n - 1) * LINE + FONT_SIZE * 0.25
@@ -172,19 +170,8 @@ def render(theme: dict, lines: list[list[Span]], width_chars: int, font_b64: str
         f'<mask id="portrait" maskUnits="userSpaceOnUse" {art}>'
         f'<image href="{data_uri(portrait)}" {art} preserveAspectRatio="none"/></mask>',
     ]
-    layers = [f'<rect width="{width}" height="{height}" rx="15" fill="{theme["bg"]}"/>']
-    if theme["grain"]:
-        gw, gh = png_size(grain)
-        gw, gh = gw * GRAIN_SCALE, gh * GRAIN_SCALE
-        defs += [
-            f'<pattern id="grain" patternUnits="userSpaceOnUse" width="{gw}" height="{gh}">'
-            f'<image href="{data_uri(grain)}" width="{gw}" height="{gh}"/></pattern>',
-            f'<mask id="grain-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{width}" '
-            f'height="{height}"><rect width="{width}" height="{height}" fill="url(#grain)"/></mask>',
-        ]
-        layers.append(f'<rect width="{width}" height="{height}" rx="15" fill="{theme["grain"]}" '
-                      'mask="url(#grain-mask)"/>')
-    layers.append(f'<rect {art} fill="{theme["portrait"]}" mask="url(#portrait)"/>')
+    layers = [f'<rect width="{width}" height="{height}" rx="15" fill="{theme["bg"]}"/>',
+              f'<rect {art} fill="{theme["portrait"]}" mask="url(#portrait)"/>']
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -219,7 +206,6 @@ def render(theme: dict, lines: list[list[Span]], width_chars: int, font_b64: str
 def main() -> None:
     profile = tomllib.loads((CARD / "profile.toml").read_text(encoding="utf-8"))
     portrait = (CARD / "portrait.png").read_bytes()
-    grain = (CARD / "grain.png").read_bytes()
     stats_file = CARD / "cache" / "stats.json"
     stats = json.loads(stats_file.read_text()) if stats_file.exists() else {}
     font_b64 = base64.b64encode((CARD / "font" / "CardMono.woff").read_bytes()).decode()
@@ -228,7 +214,7 @@ def main() -> None:
     lines = build_lines(profile, stats, today)
     title = f"{profile['user']}: GitHub profile card"
 
-    svg = render(THEME, lines, profile["width"], font_b64, portrait, grain, title)
+    svg = render(THEME, lines, profile["width"], font_b64, portrait, title)
     (ROOT / OUTPUT).write_text(svg, encoding="utf-8")
     print(f"wrote {OUTPUT}")
 
