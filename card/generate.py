@@ -27,8 +27,8 @@ ROOT = CARD.parent
 
 # Layout follows the card this is modelled on; colours match the contact buttons under
 # it: cream text, mustard keys, teal and plum for lines added and removed, square
-# corners and a cream border. The card is black, like the portrait picture's background.
-THEME = {"bg": "#000000", "portrait": "#f2ede4", "radius": 0, "border": "#f2ede4",
+# corners, no outline. The card is black, like the portrait picture's background.
+THEME = {"bg": "#000000", "portrait": "#f2ede4", "radius": 0, "border": None,
          "text": "#f2ede4", "key": "#c9a043", "value": "#f2ede4",
          "cc": "#5f5b54", "add": "#40a8c9", "del": "#c27091"}
 OUTPUT = "profile-card.svg"
