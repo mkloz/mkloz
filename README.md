@@ -6,6 +6,4 @@
   <picture><img src="./assets/animations/hello-cropped-65.gif" width="100%" align="top" alt="Animated hello" /></picture>
 </div>
 
-<!-- last-updated:start -->
-<p align="right"><sub>Updated daily by GitHub Actions · Last update: 7 Dec 2026, 18:57 UTC</sub></p>
-<!-- last-updated:end -->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./card/last-update-dark.svg"><img align="right" src="./card/last-update-light.svg" alt="Last update time" /></picture><sub>Updated daily by GitHub Actions</sub></p>
