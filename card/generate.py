@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build profile-card.svg for the GitHub profile README.
+"""Build profile-card.svg for the GitHub profile README, and refresh the
+"Last update" time in README.md (between the last-updated markers).
 
 One black card is shown in both GitHub themes. Reads card/profile.toml (the words),
 card/portrait.png (the portrait, white on black) and card/cache/stats.json
@@ -13,6 +14,7 @@ import base64
 import calendar
 import datetime as dt
 import json
+import re
 import struct
 import sys
 import tomllib
@@ -207,6 +209,23 @@ def render(theme: dict, lines: list[list[Span]], width_chars: int, font_b64: str
     return "\n".join(out) + "\n"
 
 
+LAST_UPDATED = re.compile(r"(<!-- last-updated:start -->).*?(<!-- last-updated:end -->)", re.S)
+
+
+def stamp_readme(now: dt.datetime) -> None:
+    """Rewrite the footer between the last-updated markers in README.md, if present."""
+    readme = ROOT / "README.md"
+    if not readme.exists():
+        return
+    text = readme.read_text(encoding="utf-8")
+    line = ('<p align="right"><sub>Updated daily by GitHub Actions · '
+            f'Last update: {now.day} {now:%b %Y, %H:%M} UTC</sub></p>')
+    new = LAST_UPDATED.sub(lambda m: f"{m.group(1)}\n{line}\n{m.group(2)}", text)
+    if new != text:
+        readme.write_text(new, encoding="utf-8")
+        print("updated the README's last-update time")
+
+
 def main() -> None:
     profile = tomllib.loads((CARD / "profile.toml").read_text(encoding="utf-8"))
     portrait = (CARD / "portrait.png").read_bytes()
@@ -221,6 +240,7 @@ def main() -> None:
     svg = render(THEME, lines, profile["width"], font_b64, portrait, title)
     (ROOT / OUTPUT).write_text(svg, encoding="utf-8")
     print(f"wrote {OUTPUT}")
+    stamp_readme(dt.datetime.now(dt.timezone.utc))
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ jobs:
           # as a contributor and don't count on anyone's contribution graph.
           git config user.name "profile-card"
           git config user.email "profile-card@mkloz.com"
-          git add profile-card.svg card/cache
+          git add profile-card.svg README.md card/cache
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
