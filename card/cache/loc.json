@@ -1,0 +1,152 @@
+{
+ "027b47e2feed828669d710238b23cadc217163f4e4d3d8ec64d9306f056c6a89": {
+  "add": 277050,
+  "commits": 37,
+  "del": 19722,
+  "head": "11282ca2a011013a88af31f9cf81709a05b12e99"
+ },
+ "40f640d582188d0efa4c5b416928e78bfe807fd54c6370125bbd403f294f2348": {
+  "add": 5399,
+  "commits": 5,
+  "del": 7669,
+  "head": "9cd4003d7a686627c8870ec80977e96a230f324f"
+ },
+ "4d20b0489297123324ee27383c322494f829b0d883d4d1475a93ec0565339c52": {
+  "add": 20653,
+  "commits": 3,
+  "del": 45,
+  "head": "30a1a5f08062ce173c8d61c2c4a1884838462bd4"
+ },
+ "52ddfc493807e8f1babcba5dcc16d6b2148d8ec27e34859a5d7f8a6ca0c9f7e5": {
+  "add": 369,
+  "commits": 8,
+  "del": 244,
+  "head": "5af74e9557221287023111555d4a791751d4d75e"
+ },
+ "563e8d284a04409234801bcf32a1e7204554502122cb0621df4428f6343ec8d3": {
+  "add": 17930,
+  "commits": 11,
+  "del": 1070,
+  "head": "b05832fb54a30a683446c64ee369361f031607b9"
+ },
+ "5de3ff7d84f3ed85ded5aa64e8bda6c9af5cc052ede520d1acf497119b233ddb": {
+  "add": 17502,
+  "commits": 10,
+  "del": 2180,
+  "head": "0866ac638e7dd96c5f5ebd847ad32ef7f98b5a47"
+ },
+ "7a3dfcac439304efbad0b9643cfd32f40aeebba03fa9e3b3ea5f82523867a8ff": {
+  "add": 8739,
+  "commits": 25,
+  "del": 3198,
+  "head": "8d34b0c8fb6851884709747582be7349bfb4843b"
+ },
+ "7b8b0836ff9dc0d3462cc2c5a9f2eabb3bdafe18b28a602ebe97d85cc5818f25": {
+  "add": 15597,
+  "commits": 12,
+  "del": 95,
+  "head": "10163875ccff60f79161d7b48bc8f3a7f77d8020"
+ },
+ "81fd5dc217bc499d331d81ef7cc7836f5035e8a00e403d6793bedf0230cce802": {
+  "add": 20038,
+  "commits": 2,
+  "del": 11,
+  "head": "a29f337acfa77cfde5597dc3961a70a5bfc23502"
+ },
+ "821ebb68f2d771d57a049f43aa9942b6a801019e88682bd45964e01c3bb73570": {
+  "add": 137240,
+  "commits": 16,
+  "del": 2871,
+  "head": "6be91f41834ad6ffd263d686ed46040636670014"
+ },
+ "910371b618a682c47822b7ce3cddf3928757dc70cc48b3038a28dd09786b269d": {
+  "add": 166367,
+  "commits": 52,
+  "del": 36549,
+  "head": "5145dd3d07276a13d5d060b866cc23991c317c82"
+ },
+ "9abcc7559af291689e7c68db60d9a40108eee2d484f8b4a92402684de0420dca": {
+  "add": 20717,
+  "commits": 5,
+  "del": 120,
+  "head": "01dba4741400505f1489a12c94592dd8f36c5c53"
+ },
+ "a90959e884350e4f767e9598b021aec4407fbcab49fbb86f384398b9fc78683a": {
+  "add": 35026,
+  "commits": 16,
+  "del": 8336,
+  "head": "35a6161b3d4ce28dc70c08b4acfbb85ffed2b92f"
+ },
+ "abe3ea8f4e9b762103641ebc6a5a0f81d7cb9aedcbbf56598156fe9d9c13d076": {
+  "add": 1210780,
+  "commits": 264,
+  "del": 439170,
+  "head": "6f5ba3371e239dfc51b7735a8521a10b15e96793"
+ },
+ "b6938e1dd1da1d27de54215870bf01635ef52ff8a86fcbc49a33716b26910f24": {
+  "add": 29948,
+  "commits": 3,
+  "del": 10,
+  "head": "a756f65c5df9313d5155c8f4edbac886d9377ffc"
+ },
+ "b743c562e8b569135ef92d40f958db1b4310043628b9e5d12dbb22cb989ab53a": {
+  "add": 51472,
+  "commits": 30,
+  "del": 3596,
+  "head": "6972872104a3fe0cd217730ff1531fa7e43ef272"
+ },
+ "bb98974ccaedf4170afdc8b10b8a4f79857266b3a815401461454187b97b5e8f": {
+  "add": 15347,
+  "commits": 1,
+  "del": 0,
+  "head": "29ad6d45409ba0155a65b5af52a5224f7642b698"
+ },
+ "c3e801848dd206e42ac7c5fffb938a168ea2342842045765bb456920404b3c93": {
+  "add": 31067,
+  "commits": 5,
+  "del": 123,
+  "head": "30f59e4956b90ee53f863ce2ec137552dc2030d9"
+ },
+ "cb99908c802e489f67445248c3fb5d04e3da67dd240db89c05912804ae042cde": {
+  "add": 6784,
+  "commits": 11,
+  "del": 763,
+  "head": "3009f99a4e837c1cd9f8075a744497fe98928266"
+ },
+ "cde659238f7fc30c2b52f16d2fd27355ae0d8a5816c6b55a7b1e822ed191dc59": {
+  "add": 34492,
+  "commits": 23,
+  "del": 11082,
+  "head": "169c4d2ea90ebd851a6848d9908e118fc4a252c0"
+ },
+ "cf8074f5dd76d8528f7685928395f8dfbf7320aa9b1bf8d0ea90486c8a66d10b": {
+  "add": 48506,
+  "commits": 85,
+  "del": 13555,
+  "head": "1ad3d1470f870b9af56d4b9f923fc9db11a923f8"
+ },
+ "d52992654c3da605f32218fa76cb13a958abc8c21bd653573b85839089380632": {
+  "add": 0,
+  "commits": 0,
+  "del": 0,
+  "head": "a1798b5bd40380e3afb7306a8b1aff4f840d3e36"
+ },
+ "d79d6d472192ddcdc19eae2852a71e608fb5390dd8cd5d2b7e185f4d04152b79": {
+  "add": 30942,
+  "commits": 11,
+  "del": 791,
+  "head": "fe1fc868a7bcebba89d898e0ab1ce93b2bf47f6b"
+ },
+ "eca16210a185446a1a1f7cef5f29cce0ad9dba49fff218b60e3d72d9e3e3c5b3": {
+  "add": 5794,
+  "commits": 2,
+  "del": 0,
+  "head": "87386c07c5d372007124dc747ea82971a766aef2"
+ },
+ "f0e468929032d2f3a9d2ee527e66edaba489665cb5df910110ca9a9b50ccd077": {
+  "add": 22805,
+  "commits": 7,
+  "del": 175,
+  "head": "3a7bcc7da373f4bfde033bee354209f312672044"
+ }
+}
