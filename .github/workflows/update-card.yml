@@ -4,34 +4,53 @@ on:
   schedule:
     - cron: "23 0 * * *"      # every day at 00:23 UTC, just after the date changes in the UK
   workflow_dispatch:          # "Run workflow" button on the Actions tab
+    inputs:
+      recount:
+        description: Recount commits and lines of code from scratch
+        type: boolean
+        default: false
   push:
     branches: [main]
+    paths: ["card/**", ".github/workflows/update-card.yml"]
+  pull_request:               # a dry run: fetch and build, but never commit
     paths: ["card/**", ".github/workflows/update-card.yml"]
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-card
+  group: profile-card-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
 
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
       - name: Fetch GitHub stats
+        id: stats
+        # If GitHub's API has a bad day, the card is still rebuilt with the last numbers,
+        # so the age stays right; the last step then marks the run as failed.
+        continue-on-error: true
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}   # optional; leave unset to count public repos only
           GITHUB_TOKEN: ${{ github.token }}
-          USER_NAME: ${{ github.repository_owner }}
-        run: python3 card/stats.py
+          RECOUNT: ${{ inputs.recount }}
+        run: |
+          if [ "$RECOUNT" = "true" ]; then set -- --force-recount; fi
+          python -m card.stats "$@"
 
       - name: Build the card
-        run: python3 card/generate.py
+        run: python -m card.build
 
       - name: Commit if anything changed
+        if: github.ref == 'refs/heads/main'
         run: |
           # A plain name that is not a GitHub account: the daily commits don't show up
           # as a contributor and don't count on anyone's contribution graph.
@@ -42,5 +61,12 @@ jobs:
             echo "Nothing changed."
           else
             git commit -m "Update profile card"
+            git pull --rebase
             git push
           fi
+
+      - name: Report a failed stats fetch
+        if: steps.stats.outcome == 'failure'
+        run: |
+          echo "::error::Fetching the GitHub stats failed, so the card kept the previous numbers."
+          exit 1
